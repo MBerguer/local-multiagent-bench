@@ -1,0 +1,11 @@
+{
+  "name": "focusboard",
+  "version": "1.0.0",
+  "description": "FocusBoard — Kanban & Pomodoro Studio",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/"
+  }
+}

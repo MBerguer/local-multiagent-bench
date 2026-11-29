@@ -1,0 +1,131 @@
+[
+  {
+    "model": "inkling-2-mini-mlx",
+    "loaded_id": "inkling-2-mini-mlx",
+    "load_s": 26.65,
+    "single": {
+      "ttft_ms": 853.1,
+      "elapsed_s": 20.18,
+      "tokens": 450,
+      "tps": 23.3,
+      "has_code": false
+    },
+    "tool_call": {
+      "ok": true,
+      "elapsed_s": 13.94,
+      "args": {
+        "role": "reviewer",
+        "files": [
+          "auth.py",
+          "middleware.py"
+        ],
+        "goal": "Audit auth.py and middleware.py for JWT expiration bugs. Check how tokens are issued (expiry/iat claims), how they are verified (exp validation, leeway, clock skew handling), and whether middleware enforces expiration on every protected request. Report concrete findings with file/line references, severity, and suggested fixes."
+      }
+    },
+    "parallel_2x": {
+      "wall_s": 20.13,
+      "total_tokens": 500,
+      "agg_tps": 24.8,
+      "per_stream_tps": [
+        13.6,
+        13.2
+      ]
+    },
+    "status": "Server: ON (port: 1234)\n\nLoaded Models\n  \u00b7 inkling-2-mini-mlx - 18.08 GB"
+  },
+  {
+    "model": "qwen3.8-35b-a3b-distill",
+    "loaded_id": "qwen3.8-35b-a3b-distill",
+    "load_s": 22.3,
+    "single": {
+      "ttft_ms": 697.4,
+      "elapsed_s": 12.82,
+      "tokens": 450,
+      "tps": 37.1,
+      "has_code": false
+    },
+    "tool_call": {
+      "ok": true,
+      "elapsed_s": 4.83,
+      "args": {
+        "role": "reviewer",
+        "files": [
+          "auth.py",
+          "middleware.py"
+        ],
+        "goal": "Audit auth.py and middleware.py for JWT expiration bugs: check that token expiry is properly set, validated on every request, handled correctly in refresh flows, and that expired tokens are rejected (not silently accepted). Look for missing expiration checks, incorrect time comparisons, timezone issues, and edge cases around token renewal."
+      }
+    },
+    "parallel_2x": {
+      "wall_s": 10.34,
+      "total_tokens": 500,
+      "agg_tps": 48.4,
+      "per_stream_tps": [
+        29.2,
+        25.3
+      ]
+    },
+    "status": "Server: ON (port: 1234)\n\nLoaded Models\n  \u00b7 qwen3.8-35b-a3b-distill - 21.94 GB"
+  },
+  {
+    "model": "flint",
+    "loaded_id": "flint",
+    "load_s": 15.92,
+    "single": {
+      "ttft_ms": 390.1,
+      "elapsed_s": 10.69,
+      "tokens": 450,
+      "tps": 43.7,
+      "has_code": true
+    },
+    "tool_call": {
+      "ok": true,
+      "elapsed_s": 5.19,
+      "args": {
+        "role": "reviewer",
+        "files": [
+          "auth.py",
+          "middleware.py"
+        ],
+        "goal": "Audit auth.py and middleware.py for JWT expiration bugs. Review the JWT token expiration handling, including token generation, validation, refresh logic, and middleware checks for expiration. Identify any bugs related to JWT expiration and provide recommendations."
+      }
+    },
+    "parallel_2x": {
+      "wall_s": 10.65,
+      "total_tokens": 500,
+      "agg_tps": 47.0,
+      "per_stream_tps": [
+        24.7,
+        24.7
+      ]
+    },
+    "status": "Server: ON (port: 1234)\n\nLoaded Models\n  \u00b7 flint - 24.17 GB"
+  },
+  {
+    "model": "qwen/qwen3.8-27b",
+    "loaded_id": "qwen/qwen3.8-27b",
+    "load_s": 9.96,
+    "single": {
+      "ttft_ms": 1764.4,
+      "elapsed_s": 48.72,
+      "tokens": 450,
+      "tps": 9.6,
+      "has_code": true
+    },
+    "tool_call": {
+      "ok": false,
+      "elapsed_s": 42.16,
+      "detail": "no tool_calls"
+    },
+    "parallel_2x": {
+      "wall_s": 41.94,
+      "total_tokens": 500,
+      "agg_tps": 11.9,
+      "per_stream_tps": [
+        6.3,
+        6.3
+      ]
+    },
+    "status": "Server: ON (port: 1234)\n\nLoaded Models\n  \u00b7 qwen/qwen3.8-27b - 16.08 GB"
+  }
+]

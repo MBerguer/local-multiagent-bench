@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusBoard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">⏱</span>
+      <h1>FocusBoard</h1>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-done">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-pomodoros">0</span>
+        <span class="stat-label">Pomodoros</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="todo">
+      <header class="column-header">
+        <span class="column-dot" data-status="todo"></span>
+        <h2>Todo</h2>
+        <span class="task-count" data-status="todo">0</span>
+      </header>
+      <div class="task-list" data-status="todo"></div>
+    </section>
+
+    <section class="column" data-status="in_progress">
+      <header class="column-header">
+        <span class="column-dot" data-status="in_progress"></span>
+        <h2>In Progress</h2>
+        <span class="task-count" data-status="in_progress">0</span>
+      </header>
+      <div class="task-list" data-status="in_progress"></div>
+    </section>
+
+    <section class="column" data-status="done">
+      <header class="column-header">
+        <span class="column-dot" data-status="done"></span>
+        <h2>Done</h2>
+        <span class="task-count" data-status="done">0</span>
+      </header>
+      <div class="task-list" data-status="done"></div>
+    </section>
+  </main>
+
+  <!-- Create/Edit Modal -->
+  <div class="modal-backdrop" id="task-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <h2 id="modal-title">New Task</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+      </header>
+      <div class="modal-body">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input type="text" id="task-title" placeholder="Task title" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Description</span>
+          <textarea id="task-description" rows="3" placeholder="Optional details"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Priority</span>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Tags</span>
+            <input type="text" id="task-tags" placeholder="comma, separated">
+          </label>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn btn-danger" id="delete-task" hidden>Delete</button>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="cancel-task">Cancel</button>
+          <button class="btn btn-primary" id="save-task">Save</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Pomodoro Timer -->
+  <div class="pomodoro" id="pomodoro">
+    <div class="pomodoro-display">
+      <span class="pomodoro-time" id="pomodoro-time">25:00</span>
+      <span class="pomodoro-mode" id="pomodoro-mode">Focus</span>
+    </div>
+    <div class="pomodoro-controls">
+      <button class="btn btn-primary" id="pomodoro-start">Start</button>
+      <button class="btn btn-ghost" id="pomodoro-pause">Pause</button>
+      <button class="btn btn-ghost" id="pomodoro-reset">Reset</button>
+    </div>
+    <div class="pomodoro-task" id="pomodoro-task">No active task</div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search tasks... ( / )">
+    <select id="filter-priority">
+      <option value="">All priorities</option>
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+    <input type="text" id="filter-tags" placeholder="Filter tags (comma separated)">
+    <button class="btn btn-ghost" id="clear-filters">Clear</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

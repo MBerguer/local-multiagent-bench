@@ -1,0 +1,130 @@
+[
+  {
+    "app": "flint",
+    "lines": {
+      "backend": 0,
+      "frontend": 837,
+      "tests": 0,
+      "total": 837
+    },
+    "tests": {
+      "ran": false,
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "exit_code": null
+    },
+    "features": {
+      "backend_store_atomic": false,
+      "backend_data_file_env": false,
+      "backend_createServer_export": false,
+      "backend_rest_crud": false,
+      "backend_move_pomodoro_stats": false,
+      "frontend_html_css_js": true,
+      "frontend_drag_and_drop": true,
+      "frontend_modal_crud": true,
+      "frontend_pomodoro_timer": true,
+      "frontend_search_filters": true,
+      "frontend_keyboard_shortcuts": true,
+      "contract_status_match": false,
+      "package_json_scripts": false
+    },
+    "feature_score": "6/13"
+  },
+  {
+    "app": "inkling-2-mini",
+    "lines": {
+      "backend": 85,
+      "frontend": 555,
+      "tests": 0,
+      "total": 640
+    },
+    "tests": {
+      "ran": false,
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "exit_code": null
+    },
+    "features": {
+      "backend_store_atomic": true,
+      "backend_data_file_env": false,
+      "backend_createServer_export": false,
+      "backend_rest_crud": false,
+      "backend_move_pomodoro_stats": false,
+      "frontend_html_css_js": true,
+      "frontend_drag_and_drop": true,
+      "frontend_modal_crud": true,
+      "frontend_pomodoro_timer": true,
+      "frontend_search_filters": true,
+      "frontend_keyboard_shortcuts": true,
+      "contract_status_match": true,
+      "package_json_scripts": true
+    },
+    "feature_score": "9/13"
+  },
+  {
+    "app": "qwen3.8-35b-a3b",
+    "lines": {
+      "backend": 378,
+      "frontend": 1316,
+      "tests": 294,
+      "total": 1988
+    },
+    "tests": {
+      "ran": true,
+      "exit_code": 1,
+      "tests": 30,
+      "pass": 0,
+      "fail": 0
+    },
+    "features": {
+      "backend_store_atomic": true,
+      "backend_data_file_env": true,
+      "backend_createServer_export": true,
+      "backend_rest_crud": true,
+      "backend_move_pomodoro_stats": true,
+      "frontend_html_css_js": true,
+      "frontend_drag_and_drop": true,
+      "frontend_modal_crud": true,
+      "frontend_pomodoro_timer": true,
+      "frontend_search_filters": true,
+      "frontend_keyboard_shortcuts": true,
+      "contract_status_match": true,
+      "package_json_scripts": true
+    },
+    "feature_score": "13/13"
+  },
+  {
+    "app": "qwen3.8-35b-a3b-opencode",
+    "lines": {
+      "backend": 355,
+      "frontend": 931,
+      "tests": 435,
+      "total": 1721
+    },
+    "tests": {
+      "ran": true,
+      "exit_code": 0,
+      "tests": 34,
+      "pass": 34,
+      "fail": 0
+    },
+    "features": {
+      "backend_store_atomic": true,
+      "backend_data_file_env": true,
+      "backend_createServer_export": true,
+      "backend_rest_crud": true,
+      "backend_move_pomodoro_stats": true,
+      "frontend_html_css_js": true,
+      "frontend_drag_and_drop": true,
+      "frontend_modal_crud": true,
+      "frontend_pomodoro_timer": true,
+      "frontend_search_filters": true,
+      "frontend_keyboard_shortcuts": true,
+      "contract_status_match": false,
+      "package_json_scripts": true
+    },
+    "feature_score": "12/13"
+  }
+]

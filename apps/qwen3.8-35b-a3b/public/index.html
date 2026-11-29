@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusBoard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="logo">📋 FocusBoard</h1>
+    </div>
+    <div class="stats-bar" id="statsBar">
+      <span class="stat-item"><strong id="statTotal">0</strong> tasks</span>
+      <span class="stat-separator">|</span>
+      <span class="stat-item"><strong id="statDone">0</strong> done</span>
+      <span class="stat-separator">|</span>
+      <span class="stat-item"><strong id="statPomodoros">0</strong> 🍅 pomodoros</span>
+    </div>
+  </header>
+
+  <!-- Search & Filters -->
+  <section class="controls-bar">
+    <div class="search-wrapper">
+      <input type="text" id="searchInput" placeholder="Search tasks... (press /)" aria-label="Search tasks" />
+    </div>
+    <div class="filter-group">
+      <label for="priorityFilter">Priority:</label>
+      <select id="priorityFilter">
+        <option value="">All</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="tagFilter">Tags:</label>
+      <input type="text" id="tagFilter" placeholder="comma-separated tags..." aria-label="Filter by tags" />
+    </div>
+  </section>
+
+  <!-- Kanban Board -->
+  <main class="kanban-board" id="kanbanBoard">
+    <section class="kanban-column" data-status="todo">
+      <h2 class="column-title">📥 To Do <span class="count-badge" id="countTodo">0</span></h2>
+      <div class="task-list" id="listTodo"></div>
+    </section>
+
+    <section class="kanban-column" data-status="in_progress">
+      <h2 class="column-title">🔄 In Progress <span class="count-badge" id="countInProgress">0</span></h2>
+      <div class="task-list" id="listInProgress"></div>
+    </section>
+
+    <section class="kanban-column" data-status="done">
+      <h2 class="column-title">✅ Done <span class="count-badge" id="countDone">0</span></h2>
+      <div class="task-list" id="listDone"></div>
+    </section>
+  </main>
+
+  <!-- Pomodoro Timer Panel -->
+  <aside class="pomodoro-panel" id="pomodoroPanel">
+    <h3 class="panel-title">🍅 Pomodoro Timer</h3>
+    <div class="timer-display" id="timerDisplay">25:00</div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <p class="active-task-name" id="activeTaskName">No active task selected</p>
+    <div class="timer-controls">
+      <button id="btnStartPause" class="btn btn-primary">▶ Start</button>
+      <button id="btnReset" class="btn btn-secondary">↺ Reset</button>
+    </div>
+    <div class="pomodoro-log" id="pomodoroLog">
+      <h4>Completed Pomodoros:</h4>
+      <ul id="pomodoroList"></ul>
+    </div>
+  </aside>
+
+  <!-- Task Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="taskModal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Task</h2>
+        <button class="btn-close" id="btnCloseModal">&times;</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="taskId" />
+        <div class="form-group">
+          <label for="taskTitle">Title *</label>
+          <input type="text" id="taskTitle" required placeholder="Task title..." maxlength="200" />
+        </div>
+        <div class="form-group">
+          <label for="taskDescription">Description</label>
+          <textarea id="taskDescription" rows="4" placeholder="Describe the task..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="taskTags">Tags (comma-separated)</label>
+          <input type="text" id="taskTags" placeholder="e.g. frontend, urgent, design" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btnSaveTask">Create Task</button>
+          <button type="button" class="btn btn-secondary" id="btnCancelModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p><kbd>n</kbd> New task &nbsp;|&nbsp; <kbd>/</kbd> Search &nbsp;|&nbsp; <kbd>Esc</kbd> Close modal &nbsp;|&nbsp; Drag cards to reorder</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

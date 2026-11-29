@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusBoard — Kanban & Pomodoro Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Header / Stats Bar -->
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="logo">FocusBoard</h1>
+      <span class="subtitle">Kanban & Pomodoro Studio</span>
+    </div>
+    <div class="stats-bar" id="statsBar">
+      <span class="stat"><strong id="statTotal">0</strong> tasks</span>
+      <span class="stat"><strong id="statDone">0</strong> done</span>
+      <span class="stat"><strong id="statPomodoros">0</strong> pomodoros</span>
+    </div>
+  </header>
+
+  <!-- Toolbar -->
+  <div class="toolbar" role="toolbar" aria-label="Task controls">
+    <input type="text" id="searchInput" placeholder="Search tasks…" aria-label="Search tasks" />
+    <button id="btnNewTask" title="New task (n)" aria-label="Create new task">+ New</button>
+    <div class="filter-group">
+      <span class="filter-label">Priority:</span>
+      <button data-filter="priority" data-value="" class="active">All</button>
+      <button data-filter="priority" data-value="high">High</button>
+      <button data-filter="priority" data-value="medium">Medium</button>
+      <button data-filter="priority" data-value="low">Low</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Tag:</span>
+      <button data-filter="tag" data-value="" class="active">All</button>
+      <button data-filter="tag" data-value="design">Design</button>
+      <button data-filter="tag" data-value="dev">Dev</button>
+      <button data-filter="tag" data-value="research">Research</button>
+    </div>
+  </div>
+
+  <!-- Kanban Board -->
+  <main class="board" id="board">
+    <section class="column" data-status="todo" aria-label="Todo column">
+      <h2 class="column-title">Todo <span class="count-badge" id="countTodo">0</span></h2>
+      <div class="task-list" id="listTodo"></div>
+    </section>
+
+    <section class="column" data-status="in-progress" aria-label="In Progress column">
+      <h2 class="column-title">In Progress <span class="count-badge" id="countInProgress">0</span></h2>
+      <div class="task-list" id="listInProgress"></div>
+    </section>
+
+    <section class="column" data-status="done" aria-label="Done column">
+      <h2 class="column-title">Done <span class="count-badge" id="countDone">0</span></h2>
+      <div class="task-list" id="listDone"></div>
+    </section>
+  </main>
+
+  <!-- Pomodoro Panel -->
+  <aside class="pomodoro-panel" id="pomodoroPanel">
+    <h3 class="panel-title">Pomodoro Timer</h3>
+    <p class="active-task-label" id="activeTaskLabel">No active task selected</p>
+    <div class="timer-display" id="timerDisplay">25:00</div>
+    <div class="timer-controls">
+      <button id="btnStartPause" class="btn-primary">Start</button>
+      <button id="btnReset" class="btn-secondary">Reset</button>
+    </div>
+    <p class="cycle-info" id="cycleInfo">Cycle: 1 / Focus mode</p>
+  </aside>
+
+  <!-- Task Modal -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">New Task</h2>
+      <form id="taskForm">
+        <input type="hidden" id="taskId" />
+        <label for="taskTitle">Title *</label>
+        <input type="text" id="taskTitle" required placeholder="Task title" />
+
+        <label for="taskDesc">Description</label>
+        <textarea id="taskDesc" rows="4" placeholder="Describe the task…"></textarea>
+
+        <label for="taskPriority">Priority</label>
+        <select id="taskPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <label for="taskTags">Tags (comma-separated)</label>
+        <input type="text" id="taskTags" placeholder="e.g. design, dev, research" />
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Save</button>
+          <button type="button" id="btnDeleteTask" class="btn-danger" hidden>Delete</button>
+          <button type="button" id="btnCancelModal" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="spinner"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

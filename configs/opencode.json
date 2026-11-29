@@ -1,0 +1,117 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "lmstudio": {
+      "name": "LM Studio (local)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:1234/v1"
+      },
+      "models": {
+        "qwen3.8-35b-a3b-distill": {
+          "name": "Qwen3.8 35B A3B Distill MoE (Q4_K_M — Default Multi-Agent)",
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 0.3,
+            "top_p": 0.95
+          }
+        },
+        "flint": {
+          "name": "Flint 40B A2.5B MoE (Q4_K_M)",
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20
+          }
+        }
+      }
+    },
+    "lmstudio-inkling": {
+      "name": "LM Studio + Inkling 2 Tool-Call Proxy (local :1235)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:1235/v1"
+      },
+      "models": {
+        "inkling-2-mini-mlx": {
+          "name": "Inkling 2 Mini (MLX 8-bit via Tool-Call Proxy)",
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 1.0
+          }
+        }
+      }
+    }
+  },
+  "model": "lmstudio/qwen3.8-35b-a3b-distill",
+  "small_model": "lmstudio/qwen3.8-35b-a3b-distill",
+  "agent": {
+    "explore": {
+      "description": "Subagente rápido de exploración y búsqueda en el codebase. Comparte modelo residente con --parallel 4 para cero swap de VRAM.",
+      "mode": "subagent",
+      "model": "lmstudio/qwen3.8-35b-a3b-distill",
+      "temperature": 0.2,
+      "maxSteps": 15,
+      "tools": {
+        "bash": true,
+        "read": true,
+        "glob": true,
+        "grep": true,
+        "webfetch": false,
+        "task": false,
+        "todowrite": false
+      }
+    },
+    "general": {
+      "description": "Subagente principal de implementación, refactor y debugging 100% local.",
+      "mode": "subagent",
+      "model": "lmstudio/qwen3.8-35b-a3b-distill",
+      "temperature": 0.3,
+      "maxSteps": 30,
+      "tools": {
+        "bash": true,
+        "read": true,
+        "glob": true,
+        "grep": true,
+        "edit": true,
+        "webfetch": true,
+        "task": false,
+        "todowrite": true,
+        "websearch": false
+      }
+    },
+    "deep": {
+      "description": "Subagente de razonamiento profundo y arquitectura (Inkling 2 Mini MLX 8-bit vía scripts/inkling_proxy.py).",
+      "mode": "subagent",
+      "model": "lmstudio-inkling/inkling-2-mini-mlx",
+      "temperature": 1.0,
+      "maxSteps": 25,
+      "tools": {
+        "bash": true,
+        "read": true,
+        "glob": true,
+        "grep": true,
+        "edit": true,
+        "webfetch": false,
+        "task": false,
+        "todowrite": true
+      }
+    }
+  },
+  "compaction": {
+    "auto": false
+  },
+  "plugin": [
+    "billion-context"
+  ]
+}
