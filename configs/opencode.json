@@ -59,6 +59,25 @@
   "model": "lmstudio/qwen3.8-35b-a3b-distill",
   "small_model": "lmstudio/qwen3.8-35b-a3b-distill",
   "agent": {
+    "forge": {
+      "description": "Cabina de mando para local-forge: convierte tu idea en IDEA.md, ejecuta local-forge plan y lanza/monitorea sesiones autónomas de 15h sin llenar el chat.",
+      "mode": "primary",
+      "model": "lmstudio/qwen3.8-35b-a3b-distill",
+      "temperature": 0.3,
+      "maxSteps": 10,
+      "tools": {
+        "bash": true,
+        "read": true,
+        "write": true,
+        "edit": false,
+        "glob": false,
+        "grep": false,
+        "webfetch": false,
+        "websearch": false,
+        "task": false,
+        "todowrite": false
+      }
+    },
     "explore": {
       "description": "Subagente rápido de exploración y búsqueda en el codebase (secuencial, 100% GPU dedicada, cero swap de VRAM).",
       "mode": "subagent",
