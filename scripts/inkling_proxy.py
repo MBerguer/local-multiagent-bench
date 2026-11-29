@@ -27,7 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 UPSTREAM = os.environ.get("INKLING_UPSTREAM", "http://127.0.0.1:1234")
 HOST = os.environ.get("INKLING_PROXY_HOST", "127.0.0.1")
 PORT = int(os.environ.get("INKLING_PROXY_PORT", "1235"))
-DEFAULT_EFFORT = os.environ.get("INKLING_REASONING_EFFORT", "low")
+DEFAULT_EFFORT = os.environ.get("INKLING_REASONING_EFFORT", "")
 
 BLOCK_RE = re.compile(r"<\|message_model\|>(.*?)<\|end_message\|>", re.DOTALL)
 TOOL_RE = re.compile(r"^(.*?)<\|content_invoke_tool_json\|>(.*)$", re.DOTALL)
@@ -254,7 +254,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
         )
 
         try:
-            resp = urllib.request.urlopen(req, timeout=600)
+            resp = urllib.request.urlopen(req, timeout=1200)
         except urllib.error.HTTPError as e:
             err_body = e.read()
             self.send_response(e.code)
