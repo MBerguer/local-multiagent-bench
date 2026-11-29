@@ -140,13 +140,30 @@ cd apps/round2-flint && PORT=3456 node src/server.js
 
 ---
 
-## 7. Estructura del Repositorio
+## 7. `local-forge` — Pipeline Autónomo Recursivo para Sesiones de 15+ Horas
+
+Basado en todos los hallazgos de Ronda 1 y Ronda 2, construimos [`forge/local_forge.py`](forge/local_forge.py) (instalado globalmente en `~/.local/bin/local-forge`), un motor autónomo **Divide & Conquer recursivo + Ralph Loop** diseñado para sesiones largas desatendidas de 15+ horas en Apple Silicon 64 GB:
+
+* **Planificación contract-first**: `local-forge plan --dir . --idea ./IDEA.md` genera `SPEC.md`, `CONTRACT.md` y un DAG topológico (`.forge/tasks.json`) con `verify_cmd` determinístico por nodo.
+* **Ralph Loop secuencial (`--parallel 1`)**: cada nodo corre con contexto fresco (~1.2K–5K tokens, `43–47 tok/s`), cero *context rot* y `git commit` atómico al pasar verificación.
+* **Subdivisión recursiva + rollback**: si un nodo falla 2 veces, revierte los archivos rotos (`git checkout -- . && git clean -fd -e .forge`) y lo subdivide en 2–3 sub-nodos más simples (profundidad máx. 3).
+* **Modo Long-Running 15h**: `local-forge run --dir . --hours 15 --continuous --prevent-sleep` usa `caffeinate -i`, persiste todo en `.forge/` (100% resumible) y encadena milestones de mejora/E2E hasta agotar el tiempo o declarar el proyecto completo.
+
+Guía operativa completa: **[`forge/README.md`](forge/README.md)**.
+
+---
+
+## 8. Estructura del Repositorio
 
 ```text
 local-multiagent-bench/
 ├── README.md                         # Este informe completo (Ronda 1 + Ronda 2)
 ├── PROMPT.md                         # Prompt idéntico usado en todas las corridas
 ├── LICENSE                           # MIT
+├── forge/
+│   ├── local_forge.py                # Motor autónomo recursivo 15h (CLI global: local-forge)
+│   ├── test_local_forge.py           # Suite de tests unitarios (6/6 PASS)
+│   └── README.md                     # Guía operativa para sesiones de 15 horas y comparativa vs frontier
 ├── configs/
 │   ├── opencode.json                 # Config multi-agente 100% local + billion-context
 │   └── lmstudio-start.sh             # Carga óptima M3 Max 64 GB (-c 65536 --parallel 1 --gpu max)
