@@ -1,8 +1,31 @@
-# Local Multi-Agent Benchmark on Apple Silicon (M3 Max 64 GB)
+<div align="center">
+
+# 🧪 Local Multi-Agent Benchmark on Apple Silicon
+
+**Which open model should run your coding agents on a 64 GB Mac, and how should you run it?**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Hardware](https://img.shields.io/badge/M3%20Max-64%20GB-555?logo=apple)](#1-hardware-and-stack)
+[![Server](https://img.shields.io/badge/LM%20Studio-0.4.24-4B32C3)](#2-advanced-lm-studio-settings-m3-max-64-gb)
+[![Winner](https://img.shields.io/badge/winner-qwen3.8--35b--a3b--distill-success)](#5-benchmark-2-round-1-parallel-vs-round-2-sequential--full-reasoning)
+[![100% local](https://img.shields.io/badge/runs-100%25%20local-8A2BE2)](#1-hardware-and-stack)
+
+[Results](#5-benchmark-2-round-1-parallel-vs-round-2-sequential--full-reasoning) · [LM Studio settings](#2-advanced-lm-studio-settings-m3-max-64-gb) · [Reproduce](#6-how-to-reproduce-everything) · [What next: forge](#7-what-came-next-forge)
+
+</div>
 
 A technical evaluation, end-to-end tuning and reproducible comparison of open models that run **100% locally** on Apple Silicon, for **multi-agent flows with an orchestrator and subtasks** (no cloud APIs).
 
-> The autonomous pipeline that grew out of this benchmark now lives in its own repo: [MBerguer/forge](https://github.com/MBerguer/forge).
+> **🔥 Done benchmarking? Put the winner to work.** The findings here became [**forge**](https://github.com/MBerguer/forge): one prompt in, a tested product out, built overnight by a local model. It runs one agent at a time with the full GPU, the main lesson of this benchmark.
+
+**TL;DR**
+
+| Question | Answer |
+| --- | --- |
+| Best model for local coding agents on 64 GB | `qwen3.8-35b-a3b-distill`, Q4_K_M, `llama.cpp` |
+| Parallel or sequential subagents? | Sequential (`--parallel 1`): `flint` went from 6/13 to 13/13 features |
+| Best context length | `65536`, with Q8_0 KV cache |
+| What to do with it | Run [forge](https://github.com/MBerguer/forge) |
 
 The benchmark has two full rounds:
 * **Round 1 (Parallel, `--parallel 4`)**: OpenCode + `billion-context` and `local_orchestrator.py`, with 3 subagents competing in parallel on the same GPU.
