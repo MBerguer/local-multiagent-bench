@@ -11,22 +11,24 @@
         "qwen3.8-35b-a3b-distill": {
           "name": "Qwen3.8 35B A3B Distill MoE (Q4_K_M — Default Multi-Agent)",
           "limit": {
-            "context": 131072,
-            "output": 32768
-          },
-          "options": {
-            "temperature": 0.3,
-            "top_p": 0.95
-          }
-        },
-        "flint": {
-          "name": "Flint 40B A2.5B MoE (Q4_K_M)",
-          "limit": {
-            "context": 131072,
+            "context": 65536,
             "output": 32768
           },
           "options": {
             "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 0.0
+          }
+        },
+        "flint": {
+          "name": "Flint 40B A2.5B MoE (Q4_K_M — Official Params)",
+          "limit": {
+            "context": 65536,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 1.0,
             "top_p": 0.95,
             "top_k": 20
           }
@@ -43,11 +45,12 @@
         "inkling-2-mini-mlx": {
           "name": "Inkling 2 Mini (MLX 8-bit via Tool-Call Proxy)",
           "limit": {
-            "context": 131072,
+            "context": 65536,
             "output": 32768
           },
           "options": {
-            "temperature": 1.0
+            "temperature": 1.0,
+            "top_p": 1.0
           }
         }
       }
@@ -56,11 +59,30 @@
   "model": "lmstudio/qwen3.8-35b-a3b-distill",
   "small_model": "lmstudio/qwen3.8-35b-a3b-distill",
   "agent": {
+    "forge": {
+      "description": "Cabina de mando para local-forge: convierte tu idea en IDEA.md, ejecuta local-forge plan y lanza/monitorea sesiones autónomas de 15h sin llenar el chat.",
+      "mode": "primary",
+      "model": "lmstudio/qwen3.8-35b-a3b-distill",
+      "temperature": 0.3,
+      "maxSteps": 10,
+      "tools": {
+        "bash": true,
+        "read": true,
+        "write": true,
+        "edit": false,
+        "glob": false,
+        "grep": false,
+        "webfetch": false,
+        "websearch": false,
+        "task": false,
+        "todowrite": false
+      }
+    },
     "explore": {
-      "description": "Subagente rápido de exploración y búsqueda en el codebase. Comparte modelo residente con --parallel 4 para cero swap de VRAM.",
+      "description": "Subagente rápido de exploración y búsqueda en el codebase (secuencial, 100% GPU dedicada, cero swap de VRAM).",
       "mode": "subagent",
       "model": "lmstudio/qwen3.8-35b-a3b-distill",
-      "temperature": 0.2,
+      "temperature": 0.6,
       "maxSteps": 15,
       "tools": {
         "bash": true,
@@ -73,10 +95,10 @@
       }
     },
     "general": {
-      "description": "Subagente principal de implementación, refactor y debugging 100% local.",
+      "description": "Subagente principal de implementación, refactor y debugging 100% local (parámetros oficiales Qwen coding).",
       "mode": "subagent",
       "model": "lmstudio/qwen3.8-35b-a3b-distill",
-      "temperature": 0.3,
+      "temperature": 0.6,
       "maxSteps": 30,
       "tools": {
         "bash": true,

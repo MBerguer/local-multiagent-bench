@@ -1,0 +1,37 @@
+{
+  "role": "orchestrator",
+  "turns": 12,
+  "tool_calls": 20,
+  "prompt_tokens": 98889,
+  "completion_tokens": 17355,
+  "llm_time_s": 471.53,
+  "subagents": [
+    {
+      "role": "sub:backend",
+      "turns": 10,
+      "tool_calls": 12,
+      "prompt_tokens": 83677,
+      "completion_tokens": 30608,
+      "llm_time_s": 801.28,
+      "subagents": [],
+      "wall_s": 801.28,
+      "final_text": "MAX_TURNS_REACHED"
+    },
+    {
+      "role": "sub:frontend",
+      "turns": 10,
+      "tool_calls": 12,
+      "prompt_tokens": 120827,
+      "completion_tokens": 20782,
+      "llm_time_s": 710.02,
+      "subagents": [],
+      "wall_s": 710.02,
+      "final_text": "MAX_TURNS_REACHED"
+    }
+  ],
+  "wall_s": 1982.94,
+  "final_text": "MAX_TURNS_REACHED",
+  "total_wall_s": 1982.94,
+  "model": "flint",
+  "api_url": "http://127.0.0.1:1234/v1"
+}

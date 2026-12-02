@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusBoard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">F</span>
+        <h1>FocusBoard</h1>
+      </div>
+      <div class="stats" id="stats" aria-live="polite">
+        <div class="stat">
+          <span class="stat-value" id="statTotal">–</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statDone">–</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statPomodoros">–</span>
+          <span class="stat-label">Pomodoros</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search tasks..."
+        autocomplete="off"
+        aria-label="Search tasks"
+      />
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="all">All priorities</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <select id="tagFilter" aria-label="Filter by tag">
+        <option value="all">All tags</option>
+      </select>
+      <button id="createTaskBtn" class="btn btn-primary" type="button">+ New Task</button>
+    </div>
+
+    <main class="board" id="board" aria-label="Task board">
+      <section class="column" data-column="todo">
+        <header class="column-header">
+          <span class="column-title">Todo</span>
+          <span class="column-count" data-count="todo">0</span>
+        </header>
+        <div class="column-body" id="column-todo"></div>
+      </section>
+      <section class="column" data-column="in_progress">
+        <header class="column-header">
+          <span class="column-title">In Progress</span>
+          <span class="column-count" data-count="in_progress">0</span>
+        </header>
+        <div class="column-body" id="column-in_progress"></div>
+      </section>
+      <section class="column" data-column="done">
+        <header class="column-header">
+          <span class="column-title">Done</span>
+          <span class="column-count" data-count="done">0</span>
+        </header>
+        <div class="column-body" id="column-done"></div>
+      </section>
+    </main>
+
+    <div class="loading" id="loading">Loading tasks…</div>
+    <div class="error-banner" id="errorBanner" role="alert" hidden></div>
+  </div>
+
+  <div class="modal-overlay" id="taskModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <h2 id="modalTitle">New Task</h2>
+        <button type="button" class="btn-icon" id="closeModalBtn" aria-label="Close">&times;</button>
+      </header>
+      <form id="taskForm" class="modal-form">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input type="text" id="fieldTitle" required maxlength="120" />
+        </label>
+        <label class="field">
+          <span class="field-label">Description</span>
+          <textarea id="fieldDescription" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">Priority</span>
+          <select id="fieldPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Tags</span>
+          <input type="text" id="fieldTags" placeholder="comma, separated, tags" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="pomodoro-overlay" id="pomodoroOverlay" hidden>
+    <div class="pomodoro-card" role="dialog" aria-modal="true">
+      <div class="pomodoro-ring" id="pomodoroRing">
+        <span class="pomodoro-time" id="pomodoroTime">25:00</span>
+      </div>
+      <div class="pomodoro-task" id="pomodoroTask">No active task</div>
+      <div class="pomodoro-controls">
+        <button type="button" class="btn" id="pomodoroStartPauseBtn">Start</button>
+        <button type="button" class="btn" id="pomodoroResetBtn">Reset</button>
+      </div>
+      <button type="button" class="btn-icon pomodoroClose" id="pomodoroCloseBtn" aria-label="Close">&times;</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

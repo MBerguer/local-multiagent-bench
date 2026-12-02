@@ -249,8 +249,13 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--dir", required=True)
     ap.add_argument("--prompt-file", required=True)
-    ap.add_argument("--temperature", type=float, default=0.3)
-    ap.add_argument("--max-tokens", type=int, default=8192)
+    ap.add_argument("--mode", choices=["parallel", "sequential"], default="sequential")
+    ap.add_argument("--temperature", type=float, default=0.6)
+    ap.add_argument("--top-p", type=float, default=None)
+    ap.add_argument("--top-k", type=int, default=None)
+    ap.add_argument("--min-p", type=float, default=None)
+    ap.add_argument("--presence-penalty", type=float, default=None)
+    ap.add_argument("--max-tokens", type=int, default=16384)
     ap.add_argument("--reasoning-effort", default=None)
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
@@ -262,23 +267,40 @@ def main():
     extra_body = {}
     if args.reasoning_effort:
         extra_body["reasoning_effort"] = args.reasoning_effort
+    if args.top_p is not None:
+        extra_body["top_p"] = args.top_p
+    if args.top_k is not None:
+        extra_body["top_k"] = args.top_k
+    if args.min_p is not None:
+        extra_body["min_p"] = args.min_p
+    if args.presence_penalty is not None:
+        extra_body["presence_penalty"] = args.presence_penalty
+
+    exec_mode_note = (
+        "Subtasks execute SEQUENTIALLY (100% GPU per subagent, zero contention), so order them "
+        "backend -> frontend -> tests so later subagents can read the real files written earlier."
+        if args.mode == "sequential"
+        else "Subtasks execute IN PARALLEL on separate LM Studio slots."
+    )
 
     orch_system = (
-        "You are a decisive senior engineering orchestrator running locally. "
-        "Keep internal reasoning brief and act immediately with tool calls. "
-        "Step 1: Call `delegate_parallel` ONCE with 3 subtasks (backend, frontend, tests) "
+        "You are a senior engineering orchestrator running locally on Apple Silicon. "
+        f"{exec_mode_note} "
+        "Step 1: Call `delegate_parallel` ONCE with 3 ordered subtasks (backend, frontend, tests) "
         "giving all 3 subagents the EXACT same shared API contract (exact status values: "
-        "'todo', 'in_progress', 'done'; exact JSON response shapes; exact endpoints). "
+        "'todo', 'in_progress', 'done'; exact JSON response shapes; exact endpoints; server.js "
+        "must only call listen() when run directly via require.main === module, never on import). "
         "Step 2: After subagents finish, run `node --test` via `run_bash`. "
         "Step 3: Fix any integration or test failures directly with `read_file`/`write_file` "
         "and re-run `node --test` until 100% pass. Then give a concise summary."
     )
 
     sub_system = (
-        "You are a focused local coding subagent. Keep reasoning brief and write clean, "
-        "complete, production-ready files using `write_file` immediately. Follow the exact "
-        "shared API contract in your brief (status values MUST be 'todo', 'in_progress', 'done'). "
-        "After writing your files, reply concisely with the files created."
+        "You are a focused local coding subagent. Write clean, complete, production-ready files "
+        "using `write_file`. If earlier subtasks already created files (like src/server.js or "
+        "src/store.js), you may read them once to guarantee 100% API compatibility; do NOT loop "
+        "reading missing files—create the files assigned to you. Status values MUST be 'todo', "
+        "'in_progress', 'done'. After writing your files, reply concisely with the files created."
     )
 
     def delegate_fn(subtasks):
@@ -299,15 +321,14 @@ def main():
                 tools=SUBAGENT_TOOLS,
                 temperature=args.temperature,
                 max_tokens=args.max_tokens,
-                max_turns=8,
+                max_turns=10,
                 extra_body=extra_body,
             )
             return name, st_stats
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=min(3, max(1, len(subtasks)))) as ex:
-            futs = [ex.submit(_run_one, st) for st in subtasks]
-            for f in concurrent.futures.as_completed(futs):
-                name, st_stats = f.result()
+        if args.mode == "sequential":
+            for st in subtasks:
+                name, st_stats = _run_one(st)
                 sub_stats.append(st_stats)
                 results[name] = {
                     "turns": st_stats["turns"],
@@ -315,7 +336,19 @@ def main():
                     "wall_s": st_stats["wall_s"],
                     "summary": st_stats.get("final_text", "")[:400],
                 }
-        print(f"[orchestrator] <<< Parallel batch finished in {round(time.perf_counter()-t0, 2)}s", flush=True)
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=min(3, max(1, len(subtasks)))) as ex:
+                futs = [ex.submit(_run_one, st) for st in subtasks]
+                for f in concurrent.futures.as_completed(futs):
+                    name, st_stats = f.result()
+                    sub_stats.append(st_stats)
+                    results[name] = {
+                        "turns": st_stats["turns"],
+                        "tool_calls": st_stats["tool_calls"],
+                        "wall_s": st_stats["wall_s"],
+                        "summary": st_stats.get("final_text", "")[:400],
+                    }
+        print(f"[orchestrator] <<< Subtask batch ({args.mode}) finished in {round(time.perf_counter()-t0, 2)}s", flush=True)
         return results, sub_stats
 
     t0 = time.perf_counter()

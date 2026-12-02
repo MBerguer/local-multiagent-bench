@@ -126,5 +126,101 @@
       "package_json_scripts": true
     },
     "feature_score": "12/13"
+  },
+  {
+    "app": "round2-flint",
+    "lines": {
+      "backend": 572,
+      "frontend": 1080,
+      "tests": 0,
+      "total": 1652
+    },
+    "tests": {
+      "ran": false,
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "exit_code": null
+    },
+    "features": {
+      "backend_store_atomic": true,
+      "backend_data_file_env": true,
+      "backend_createServer_export": true,
+      "backend_rest_crud": true,
+      "backend_move_pomodoro_stats": true,
+      "frontend_html_css_js": true,
+      "frontend_drag_and_drop": true,
+      "frontend_modal_crud": true,
+      "frontend_pomodoro_timer": true,
+      "frontend_search_filters": true,
+      "frontend_keyboard_shortcuts": true,
+      "contract_status_match": true,
+      "package_json_scripts": true
+    },
+    "feature_score": "13/13"
+  },
+  {
+    "app": "round2-inkling-2-mini",
+    "lines": {
+      "backend": 842,
+      "frontend": 0,
+      "tests": 0,
+      "total": 842
+    },
+    "tests": {
+      "ran": false,
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "exit_code": null
+    },
+    "features": {
+      "backend_store_atomic": true,
+      "backend_data_file_env": true,
+      "backend_createServer_export": true,
+      "backend_rest_crud": true,
+      "backend_move_pomodoro_stats": true,
+      "frontend_html_css_js": false,
+      "frontend_drag_and_drop": false,
+      "frontend_modal_crud": false,
+      "frontend_pomodoro_timer": false,
+      "frontend_search_filters": false,
+      "frontend_keyboard_shortcuts": false,
+      "contract_status_match": false,
+      "package_json_scripts": false
+    },
+    "feature_score": "5/13"
+  },
+  {
+    "app": "round2-qwen3.8-35b-a3b",
+    "lines": {
+      "backend": 432,
+      "frontend": 1398,
+      "tests": 999,
+      "total": 2829
+    },
+    "tests": {
+      "ran": true,
+      "exit_code": 1,
+      "tests": 51,
+      "pass": 7,
+      "fail": 44
+    },
+    "features": {
+      "backend_store_atomic": false,
+      "backend_data_file_env": true,
+      "backend_createServer_export": true,
+      "backend_rest_crud": true,
+      "backend_move_pomodoro_stats": true,
+      "frontend_html_css_js": true,
+      "frontend_drag_and_drop": true,
+      "frontend_modal_crud": true,
+      "frontend_pomodoro_timer": true,
+      "frontend_search_filters": true,
+      "frontend_keyboard_shortcuts": true,
+      "contract_status_match": true,
+      "package_json_scripts": true
+    },
+    "feature_score": "12/13"
   }
 ]
