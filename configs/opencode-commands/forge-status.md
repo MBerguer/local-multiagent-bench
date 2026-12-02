@@ -1,16 +1,14 @@
 ---
-description: Check live status, commits, and progress of a running local-forge session
+description: Status of the local-forge project in this repo (supervisor, progress, dashboard)
 ---
-Run a single bash command to inspect the current `local-forge` session in this directory without loading source files into context:
+Run this single bash command and do not read any source files:
 
 ```bash
-local-forge status --dir .
-echo "--- RUNNING PROCESSES ---"
-pgrep -af "local-forge|local_forge.py" || echo "(no active local-forge process)"
+local-forge ps
+echo "--- THIS REPO ---"
+local-forge status --dir "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 echo "--- RECENT PROGRESS ---"
-tail -n 20 .forge/progress.md 2>/dev/null || echo "(no progress.md yet)"
-echo "--- RECENT COMMITS ---"
-git log --oneline -n 10 2>/dev/null || true
+tail -n 12 .forge/progress.md 2>/dev/null || echo "(no progress yet)"
 ```
 
-Summarize the current milestone, completed/split/blocked nodes, and whether the background runner is active in 5 bullet points or fewer.
+Summarize in at most 5 bullets: supervisor state, tasks done and total, blocked or failing tasks, last supervisor decision, dashboard URL.
